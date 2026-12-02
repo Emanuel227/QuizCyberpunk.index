@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYBERPUNK 2077 // NETRUNNER QUIZ</title>
+<style>
+  :root {
+    --cp-yellow: #fcee0a;
+    --cp-cyan: #00f0ff;
+    --cp-red: #ff003c;
+    --cp-dark: #090a0f;
+    --cp-panel: #11131d;
+    --cp-panel-light: #191d2b;
+    --cp-text: #eef2f5;
+    --cp-muted: #98a2b3;
+    --cp-green: #00ff66;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--cp-dark);
+    color: var(--cp-text);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    font-size: 18px;
+    line-height: 1.5;
+    background-image:
+      linear-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.18),
+      rgba(0, 0, 0, 0.18) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  .mono {
+    font-family: 'Consolas', 'Courier New', monospace;
+    letter-spacing: 0.06em;
+  }
+
+  .hud-wrapper {
+    width: 100%;
+    max-width: 920px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Top System Bar */
+  .sys-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: var(--cp-yellow);
+    color: #000;
+    padding: 10px 18px;
+    font-weight: 900;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+  }
+
+  .sys-topbar .badge-alert {
+    background: var(--cp-red);
+    color: #fff;
+    padding: 3px 10px;
+    font-size: 0.85rem;
+    animation: pulse-alert 1.8s infinite;
+  }
+
+  @keyframes pulse-alert {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+  }
+
+  /* Main Terminal Container */
+  .terminal-box {
+    background: var(--cp-panel);
+    border: 2px solid var(--cp-cyan);
+    border-top: none;
+    padding: 32px;
+    position: relative;
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.12), inset 0 0 25px rgba(0, 0, 0, 0.75);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%);
+  }
+
+  /* Telemetry HUD */
+  .telemetry-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px dashed rgba(0, 240, 255, 0.35);
+  }
+
+  .hud-metric {
+    background: rgba(0, 0, 0, 0.45);
+    border-left: 4px solid var(--cp-yellow);
+    padding: 10px 14px;
+  }
+
+  .hud-metric.cyan { border-left-color: var(--cp-cyan); }
+  .hud-metric.red { border-left-color: var(--cp-red); }
+
+  .hud-label {
+    font-size: 0.85rem;
+    color: var(--cp-muted);
+    text-transform: uppercase;
+    display: block;
+  }
+
+  .hud-value {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--cp-text);
+  }
+
+  /* Glitch Title */
+  .protocol-tag {
+    color: var(--cp-cyan);
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .protocol-tag::before {
+    content: "▶";
+    color: var(--cp-yellow);
+  }
+
+  h1.glitch-title {
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--cp-yellow);
+    letter-spacing: 0.05em;
+    line-height: 1.1;
+    margin-bottom: 18px;
+    text-shadow: 3px 0 var(--cp-red), -3px 0 var(--cp-cyan);
+  }
+
+  .intro-desc {
+    font-size: 1.25rem;
+    color: #dbe4ee;
+    margin-bottom: 28px;
+    max-width: 760px;
+  }
+
+  /* Cyberdeck Hardware Specs Box */
+  .deck-specs {
+    background: var(--cp-panel-light);
+    border: 1px solid rgba(252, 238, 10, 0.35);
+    padding: 18px 20px;
+    margin-bottom: 28px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+  }
+
+  .spec-item {
+    font-size: 0.98rem;
+  }
+
+  .spec-item strong {
+    color: var(--cp-yellow);
+    display: block;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+  }
+
+  /* Difficulty Selector */
+  .section-heading {
+    font-size: 1.1rem;
+    color: var(--cp-cyan);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    font-weight: 800;
+  }
+
+  .difficulty-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 30px;
+  }
+
+  .diff-card {
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid #2b3245;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+    color: var(--cp-text);
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  }
+
+  .diff-card:hover {
+    border-color: var(--cp-cyan);
+    transform: translateY(-2px);
+  }
+
+  .diff-card.active {
+    border-color: var(--cp-yellow);
+    background: rgba(252, 238, 10, 0.1);
+    box-shadow: 0 0 15px rgba(252, 238, 10, 0.2);
+  }
+
+  .diff-title {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: var(--cp-yellow);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .diff-meta {
+    font-size: 0.98rem;
+    color: var(--cp-muted);
+  }
+
+  /* Buttons */
+  .cyber-btn {
+    background: var(--cp-yellow);
+    color: #000;
+    border: none;
+    padding: 18px 34px;
+    font-size: 1.25rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+    transition: all 0.15s ease;
+  }
+
+  .cyber-btn:hover {
+    background: var(--cp-cyan);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.6);
+    transform: translateX(3px);
+  }
+
+  .cyber-btn.red {
+    background: var(--cp-red);
+    color: #fff;
+  }
+
+  .cyber-btn.red:hover {
+    background: #ff2a5f;
+    box-shadow: 0 0 20px rgba(255, 0, 60, 0.6);
+  }
+
+  /* Quiz Screen Elements */
+  .quiz-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .category-badge {
+    background: rgba(0, 240, 255, 0.15);
+    border: 1px solid var(--cp-cyan);
+    color: var(--cp-cyan);
+    padding: 6px 14px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .quickhack-bar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .daemon-btn {
+    background: rgba(0, 240, 255, 0.08);
+    border: 1px solid var(--cp-cyan);
+    color: var(--cp-cyan);
+    padding: 10px 16px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .daemon-btn:hover:not(:disabled) {
+    background: var(--cp-cyan);
+    color: #000;
+  }
+
+  .daemon-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    border-color: #475467;
+    color: #98a2b3;
+  }
+
+  /* ICE Timer Bar */
+  .ice-timer-container {
+    margin-bottom: 24px;
+  }
+
+  .ice-label-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+    color: var(--cp-red);
+  }
+
+  .ice-track {
+    width: 100%;
+    height: 14px;
+    background: rgba(255, 0, 60, 0.15);
+    border: 1px solid var(--cp-red);
+    overflow: hidden;
+  }
+
+  .ice-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--cp-yellow), var(--cp-red));
+    transition: width 0.1s linear;
+  }
+
+  .question-text {
+    font-size: clamp(1.35rem, 2.8vw, 1.75rem);
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 24px;
+    line-height: 1.4;
+    border-left: 5px solid var(--cp-yellow);
+    padding-left: 18px;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .option-btn {
+    background: var(--cp-panel-light);
+    border: 2px solid #2e364f;
+    color: var(--cp-text);
+    padding: 18px 20px;
+    font-size: 1.18rem;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: all 0.15s ease;
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--cp-yellow);
+    background: rgba(252, 238, 10, 0.08);
+    transform: translateX(4px);
+  }
+
+  .option-btn .hex-code {
+    background: rgba(0, 240, 255, 0.15);
+    color: var(--cp-cyan);
+    padding: 6px 10px;
+    font-weight: 900;
+    font-size: 1.05rem;
+    border: 1px solid rgba(0, 240, 255, 0.4);
+    flex-shrink: 0;
+  }
+
+  .option-btn.correct {
+    border-color: var(--cp-green);
+    background: rgba(0, 255, 102, 0.15);
+    color: #fff;
+  }
+
+  .option-btn.correct .hex-code {
+    background: var(--cp-green);
+    color: #000;
+    border-color: var(--cp-green);
+  }
+
+  .option-btn.wrong {
+    border-color: var(--cp-red);
+    background: rgba(255, 0, 60, 0.18);
+  }
+
+  .option-btn.wrong .hex-code {
+    background: var(--cp-red);
+    color: #fff;
+    border-color: var(--cp-red);
+  }
+
+  .option-btn.eliminated {
+    opacity: 0.25;
+    text-decoration: line-through;
+    pointer-events: none;
+  }
+
+  /* Lore Feedback Box */
+  .lore-box {
+    background: rgba(0, 240, 255, 0.08);
+    border-left: 5px solid var(--cp-cyan);
+    padding: 18px 20px;
+    margin-bottom: 24px;
+    font-size: 1.12rem;
+    display: none;
+  }
+
+  .lore-box.error {
+    background: rgba(255, 0, 60, 0.1);
+    border-left-color: var(--cp-red);
+  }
+
+  .lore-title {
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: block;
+    font-size: 1.05rem;
+  }
+
+  /* Result Screen */
+  .result-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+
+  .result-card {
+    background: var(--cp-panel-light);
+    border: 1px solid var(--cp-cyan);
+    padding: 18px;
+  }
+
+  .result-card .big-num {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--cp-yellow);
+    display: block;
+    margin-top: 4px;
+  }
+
+  .rank-banner {
+    background: linear-gradient(90deg, rgba(252, 238, 10, 0.16), rgba(0, 240, 255, 0.08));
+    border: 2px solid var(--cp-yellow);
+    padding: 22px;
+    margin-bottom: 26px;
+  }
+
+  .rank-banner h2 {
+    font-size: 1.8rem;
+    color: var(--cp-yellow);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .rank-banner p {
+    font-size: 1.15rem;
+    color: var(--cp-text);
+  }
+
+  /* Bottom Status Bar */
+  .status-footer {
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.95rem;
+    color: var(--cp-cyan);
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  @media (max-width: 600px) {
+    .terminal-box {
+      padding: 20px 16px;
+    }
+    .cyber-btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="hud-wrapper">
+  <!-- Top System Bar -->
+  <div class="sys-topbar mono">
+    <span>CYBERPUNK 2077 // NETRUNNER QUIZ</span>
+    <span>SYS.NETRUNNER // v2.077 [MILITECH PARALINE MK.IV]</span>
+    <span class="badge-alert">NETWATCH: RASTREAMENTO ATIVO</span>
+  </div>
+
+  <div class="terminal-box">
+    <!-- Persistent Telemetry HUD -->
+    <div class="telemetry-strip mono">
+      <div class="hud-metric">
+        <span class="hud-label">SALDO / RECOMPENSA</span>
+        <span class="hud-value" id="hud-eddies">€$ 0</span>
+      </div>
+      <div class="hud-metric cyan">
+        <span class="hud-label">MEMÓRIA RAM (DAEMONS)</span>
+        <span class="hud-value" id="hud-ram">8 / 8 UNID.</span>
+      </div>
+      <div class="hud-metric">
+        <span class="hud-label">SEQUÊNCIA (COMBO)</span>
+        <span class="hud-value" id="hud-streak">x1.0</span>
+      </div>
+      <div class="hud-metric red">
+        <span class="hud-label">SINAPSE / INTEGRIDADE</span>
+        <span class="hud-value" id="hud-health">100% ESTÁVEL</span>
+      </div>
+    </div>
+
+    <!-- START SCREEN -->
+    <section id="screen-start">
+      <div class="protocol-tag mono">BREACH PROTOCOL // SUB-REDE DE NIGHT CITY</div>
+      <h1 class="glitch-title">NIGHT CITY QUIZ</h1>
+      <p class="intro-desc">
+        Conecte seu deck neural. Teste seus conhecimentos sobre as gangues, megacorporações, ciberpsicose e lendas de Night City antes que o gelo negro (Black ICE) frite seus circuitos.
+      </p>
+
+      <div class="deck-specs mono">
+        <div class="spec-item">
+          <strong>// ALVO DA INVASÃO</strong>
+          Dataterm Central — Distrito de Watson
+        </div>
+        <div class="spec-item">
+          <strong>// ARSENAL DE HACKS RÁPIDOS</strong>
+          2 Daemons ativos (Ping &amp; Sobrecarga)
+        </div>
+        <div class="spec-item">
+          <strong>// BANCO DE DADOS</strong>
+          12 Arquivos Criptografados (Lore &amp; Edgerunners)
+        </div>
+      </div>
+
+      <div class="section-heading mono">// SELECIONE O NÍVEL DE SEGURANÇA DO SERVIDOR:</div>
+      <div class="difficulty-grid">
+        <button type="button" class="diff-card active" data-time="25" data-mult="1">
+          <span class="diff-title mono">[01] STREETKID</span>
+          <span class="diff-meta">25s por nó • ICE Padrão • Multiplicador 1x</span>
+        </button>
+        <button type="button" class="diff-card" data-time="16" data-mult="1.5">
+          <span class="diff-title mono">[02] NETRUNNER</span>
+          <span class="diff-meta">16s por nó • ICE Arasaka • Multiplicador 1.5x</span>
+        </button>
+        <button type="button" class="diff-card" data-time="10" data-mult="2.5">
+          <span class="diff-title mono">[03] CYBERPSYCHO</span>
+          <span class="diff-meta">10s por nó • Black ICE Letal • Multiplicador 2.5x</span>
+        </button>
+      </div>
+
+      <button type="button" id="btn-start" class="cyber-btn mono">
+        <span>INICIAR INFILTRAÇÃO</span>
+        <span>&gt;&gt;</span>
+      </button>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="screen-quiz" class="hidden">
+      <div class="quiz-header-row mono">
+        <span class="category-badge" id="q-category">ARQUIVO: MEGACORPORAÇÕES</span>
+        <span id="q-progress" style="font-weight: 800; font-size: 1.1rem; color: var(--cp-yellow);">NÓ 01 / 12</span>
+      </div>
+
+      <!-- Quickhack Daemons -->
+      <div class="quickhack-bar mono">
+        <button type="button" id="btn-ping" class="daemon-btn" title="Elimina duas alternativas incorretas (Custo: 4 RAM)">
+          <span>[DAEMON: PING]</span>
+          <span>50/50 (-4 RAM)</span>
+        </button>
+        <button type="button" id="btn-freeze" class="daemon-btn" title="Congela o rastreamento do ICE nesta pergunta (Custo: 4 RAM)">
+          <span>[DAEMON: CURTO-CIRCUITO]</span>
+          <span>PAUSAR ICE (-4 RAM)</span>
+        </button>
+      </div>
+
+      <!-- ICE Timer -->
+      <div class="ice-timer-container mono">
+        <div class="ice-label-row">
+          <span id="ice-status-text">RASTREAMENTO DE GELO NEGRO (BLACK ICE)</span>
+          <span id="ice-seconds">25.0s</span>
+        </div>
+        <div class="ice-track">
+          <div class="ice-fill" id="ice-bar"></div>
+        </div>
+      </div>
+
+      <div class="question-text" id="question-text">Carregando dados da sub-rede...</div>
+
+      <div class="options-list" id="options-container"></div>
+
+      <div class="lore-box" id="lore-box">
+        <span class="lore-title mono" id="lore-title">// REGISTRO DO DATATERM</span>
+        <span id="lore-text"></span>
+      </div>
+
+      <button type="button" id="btn-next" class="cyber-btn mono hidden">
+        <span>PRÓXIMO NÓ DE DADOS</span>
+        <span>&gt;&gt;</span>
+      </button>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="screen-result" class="hidden">
+      <div class="protocol-tag mono">RELATÓRIO DE EXTRAÇÃO // FIM DA SESSÃO</div>
+      <h1 class="glitch-title" style="color: var(--cp-red);">CONEXÃO ENCERRADA</h1>
+
+      <div class="rank-banner">
+        <h2 class="mono" id="final-rank">PATENTE: LENDA DO AFTERLIFE</h2>
+        <p id="final-rank-desc">Seu nome já está no cardápio de drinks do Afterlife, choom.</p>
+      </div>
+
+      <div class="result-grid mono">
+        <div class="result-card">
+          <span class="hud-label">NÓS HACKEADOS</span>
+          <span class="big-num" id="final-score">0 / 12</span>
+        </div>
+        <div class="result-card">
+          <span class="hud-label">EDINHEIROS EXTRAÍDOS</span>
+          <span class="big-num" id="final-eddies">€$ 0</span>
+        </div>
+        <div class="result-card">
+          <span class="hud-label">PRECISÃO NEURAL</span>
+          <span class="big-num" id="final-accuracy">0%</span>
+        </div>
+      </div>
+
+      <button type="button" id="btn-restart" class="cyber-btn red mono">
+        <span>REINICIAR SISTEMA</span>
+        <span>↻</span>
+      </button>
+    </section>
+
+    <!-- Footer Status -->
+    <div class="status-footer mono">
+      <span id="status-line">STATUS: AGUARDANDO CONEXÃO NEURAL...</span>
+      <span>LOC: NIGHT CITY // FREE STATE OF NORTHERN CALIFORNIA</span>
+    </div>
+  </div>
+</div>
+
+<script>
+const questionsDB = [
+  {
+    category: "MEGACORPORAÇÕES // ARASAKA",
+    q: "Qual é o nome do biochip experimental da Arasaka que contém o engrama de Johnny Silverhand?",
+    options: ["Relic 2.0", "Soulkiller X", "Mikoshi Prime", "Sandevistan MK.5"],
+    answer: 0,
+    lore: "O Relic 2.0 foi projetado para transferir a consciência digitalizada (engrama) de uma pessoa para um novo corpo hospedeiro compatível."
+  },
+  {
+    category: "GANGUES // NIGHT CITY",
+    q: "Qual gangue de Night City é obcecada por modificações cibernéticas extremas e rejeita a humanidade biológica?",
+    options: ["Valentinos", "Maelstrom", "6th Street", "Animals"],
+    answer: 1,
+    lore: "Os Maelstrom dominam a área industrial de Watson e substituem grandes partes do rosto e do corpo por implantes ópticos e metálicos."
+  },
+  {
+    category: "NETRUNNING // A REDE",
+    q: "O que é a Blackwall (Muralha Negra) no universo de Cyberpunk 2077?",
+    options: [
+      "O quartel-general da Militech em Washington",
+      "Uma IA que isola a antiga Rede infestada por IAs rebeldes da nova Rede",
+      "O sistema de defesa orbital da Estação Crystal Palace",
+      "Um vírus criado por Alt Cunningham para destruir a Arasaka"
+    ],
+    answer: 1,
+    lore: "Criada pela NetWatch com ajuda de IAs transcendentes, a Blackwall atua como uma barreira digital que impede IAs descontroladas de invadirem a Rede atual."
+  },
+  {
+    category: "LENDAS // AFTERLIFE",
+    q: "Qual era o nome da lendária netrunner que criou o programa Soulkiller original?",
+    options: ["Rogue Amendiares", "Alt Cunningham", "T-Bug", "Song So Mi (Songbird)"],
+    answer: 1,
+    lore: "Alt Cunningham desenvolveu o Soulkiller enquanto trabalhava para a ITS, antes de ser sequestrada pela Arasaka em 2013."
+  },
+  {
+    category: "CYBERWARE // IMPLANTES",
+    q: "Qual implante de sistema operacional permite ao usuário acelerar seus reflexos e percepção a ponto de o mundo parecer em câmera lenta?",
+    options: ["Cyberdeck Tetratronic", "Berserk Biodyne", "Sandevistan", "Kiroshi Optics"],
+    answer: 2,
+    lore: "O Sandevistan substitui o cyberdeck tradicional e sobrecarrega os reflexos neurais — famoso tanto por V quanto por David Martinez em Edgerunners."
+  },
+  {
+    category: "DISTRITOS // GEOGRAFIA",
+    q: "Qual subdistrito de Pacifica funciona como uma zona de combate isolada governada pelo coronel Kurt Hansen em Phantom Liberty?",
+    options: ["Kabuki", "Dogtown", "Santo Domingo", "Heywood"],
+    answer: 1,
+    lore: "Dogtown nasceu de um projeto de resort de luxo abandonado após a Guerra da Unificação e tornou-se o reduto da milícia Barghest."
+  },
+  {
+    category: "FIXERS // MERCENÁRIOS",
+    q: "Quem é a proprietária do bar Afterlife e a fixer mais influente de Night City em 2077?",
+    options: ["Wakako Okada", "Dakota Smith", "Rogue Amendiares", "Regina Jones"],
+    answer: 2,
+    lore: "Rogue Amendiares sobreviveu ao ataque à Torre Arasaka em 2023 e consolidou-se como a rainha dos fixers no Afterlife."
+  },
+  {
+    category: "CIBERPSICOSE // TRAUMA",
+    q: "Qual unidade tática de elite da NCPD é acionada quando um indivíduo sofre um surto grave de ciberpsicose?",
+    options: ["Trauma Team", "MaxTac", "NetWatch", "Kang Tao"],
+    answer: 1,
+    lore: "A MaxTac (Esquadrão Tático Máximo) utiliza armamento pesado e ex-ciberpsicopatas recondicionados para neutralizar ameaças extremas."
+  },
+  {
+    category: "BANDA // SAMURAI",
+    q: "Além de Johnny Silverhand, quem era o outro vocalista e guitarrista fundador da banda Samurai?",
+    options: ["Kerry Eurodyne", "Denny", "Nancy Hartley", "Henry"],
+    answer: 0,
+    lore: "Kerry Eurodyne cofundou a Samurai ao lado de Johnny Silverhand e mais tarde seguiu uma carreira solo bilionária."
+  },
+  {
+    category: "SERVIÇOS // CORPORAÇÕES",
+    q: "Qual corporação oferece planos de resgate médico armado com resposta imediata via AV para clientes Platinum?",
+    options: ["Biotechnica", "Trauma Team International", "Petrochem", "Zetatech"],
+    answer: 1,
+    lore: "A Trauma Team dispara contra qualquer ameaça no caminho para evacuar e estabilizar clientes com cobertura ativa."
+  },
+  {
+    category: "GANGUES // NETRUNNERS",
+    q: "Qual gangue haitiana estabelecida em Pacifica é especializada em netrunning profundo e busca contato com IAs além da Blackwall?",
+    options: ["Tyger Claws", "Voodoo Boys", "Moxes", "Scavengers"],
+    answer: 1,
+    lore: "Liderados por Maman Brigitte e Placide, os Voodoo Boys operam de forma fechada em Pacifica e dominam invasões de rede."
+  },
+  {
+    category: "HISTÓRIA // 2023",
+    q: "Qual dispositivo foi detonado no interior da Torre Arasaka em Night City no dia 20 de agosto de 2023?",
+    options: ["Uma bomba termonuclear de bolso", "Um pulso eletromagnético orbital", "O vírus Bartmoss", "Um reator de fusão da Kang Tao"],
+    answer: 0,
+    lore: "A explosão nuclear destruiu o centro corporativo de Night City e encerrou a Quarta Guerra Corporativa."
+  }
+];
+
+const hexCodes = ["1C", "55", "BD", "E9", "7A", "FF"];
+
+let state = {
+  questions: [],
+  currentIndex: 0,
+  score: 0,
+  eddies: 0,
+  streak: 0,
+  ram: 8,
+  timePerQuestion: 25,
+  multiplier: 1,
+  timeLeft: 25,
+  timerInterval: null,
+  iceFrozen: false,
+  answered: false
+};
+
+// DOM Elements
+const screenStart = document.getElementById("screen-start");
+const screenQuiz = document.getElementById("screen-quiz");
+const screenResult = document.getElementById("screen-result");
+
+const hudEddies = document.getElementById("hud-eddies");
+const hudRam = document.getElementById("hud-ram");
+const hudStreak = document.getElementById("hud-streak");
+const hudHealth = document.getElementById("hud-health");
+const statusLine = document.getElementById("status-line");
+
+const diffCards = document.querySelectorAll(".diff-card");
+const btnStart = document.getElementById("btn-start");
+const btnPing = document.getElementById("btn-ping");
+const btnFreeze = document.getElementById("btn-freeze");
+const btnNext = document.getElementById("btn-next");
+const btnRestart = document.getElementById("btn-restart");
+
+const qCategory = document.getElementById("q-category");
+const qProgress = document.getElementById("q-progress");
+const iceStatusText = document.getElementById("ice-status-text");
+const iceSeconds = document.getElementById("ice-seconds");
+const iceBar = document.getElementById("ice-bar");
+const questionText = document.getElementById("question-text");
+const optionsContainer = document.getElementById("options-container");
+const loreBox = document.getElementById("lore-box");
+const loreTitle = document.getElementById("lore-title");
+const loreText = document.getElementById("lore-text");
+
+// Select Difficulty
+diffCards.forEach(card => {
+  card.addEventListener("click", () => {
+    diffCards.forEach(c => c.classList.remove("active"));
+    card.classList.add("active");
+    state.timePerQuestion = parseInt(card.dataset.time, 10);
+    state.multiplier = parseFloat(card.dataset.mult);
+    statusLine.textContent = `STATUS: PROTOCOLO ${card.querySelector(".diff-title").textContent} SELECIONADO.`;
+  });
+});
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function updateHUD() {
+  hudEddies.textContent = `€$ ${state.eddies.toLocaleString("pt-BR")}`;
+  hudRam.textContent = `${state.ram} / 8 UNID.`;
+  const comboMult = (1 + state.streak * 0.25).toFixed(2);
+  hudStreak.textContent = `x${comboMult}`;
+
+  const integrity = Math.max(15, 100 - (state.currentIndex - state.score) * 12);
+  hudHealth.textContent = integrity > 50 ? `${integrity}% ESTÁVEL` : `${integrity}% ALERTA CRÍTICO`;
+  hudHealth.style.color = integrity > 50 ? "var(--cp-text)" : "var(--cp-red)";
+
+  btnPing.disabled = state.ram < 4 || state.answered;
+  btnFreeze.disabled = state.ram < 4 || state.iceFrozen || state.answered;
+}
+
+function startQuiz() {
+  state.questions = shuffleArray(questionsDB);
+  state.currentIndex = 0;
+  state.score = 0;
+  state.eddies = 0;
+  state.streak = 0;
+  state.ram = 8;
+
+  screenStart.classList.add("hidden");
+  screenResult.classList.add("hidden");
+  screenQuiz.classList.remove("hidden");
+  statusLine.textContent = "STATUS: INFILTRAÇÃO EM ANDAMENTO // SUB-REDE ABERTA";
+
+  loadQuestion();
+}
+
+function loadQuestion() {
+  clearInterval(state.timerInterval);
+  state.answered = false;
+  state.iceFrozen = false;
+  state.timeLeft = state.timePerQuestion;
+
+  const current = state.questions[state.currentIndex];
+  qCategory.textContent = `ARQUIVO: ${current.category}`;
+  qProgress.textContent = `NÓ ${String(state.currentIndex + 1).padStart(2, "0")} / ${state.questions.length}`;
+  questionText.textContent = current.q;
+
+  loreBox.style.display = "none";
+  loreBox.classList.remove("error");
+  btnNext.classList.add("hidden");
+
+  iceStatusText.textContent = "RASTREAMENTO DE GELO NEGRO (BLACK ICE)";
+  iceStatusText.style.color = "var(--cp-red)";
+
+  optionsContainer.innerHTML = "";
+  const shuffledHex = shuffleArray(hexCodes);
+
+  current.options.forEach((optText, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "option-btn";
+    btn.dataset.index = idx;
+    btn.innerHTML = `<span class="hex-code mono">${shuffledHex[idx]}</span><span>${optText}</span>`;
+    btn.addEventListener("click", () => handleAnswer(idx));
+    optionsContainer.appendChild(btn);
+  });
+
+  updateHUD();
+  startTimer();
+}
+
+function startTimer() {
+  updateTimerUI();
+  state.timerInterval = setInterval(() => {
+    if (state.iceFrozen || state.answered) return;
+    state.timeLeft -= 0.1;
+    if (state.timeLeft <= 0) {
+      state.timeLeft = 0;
+      updateTimerUI();
+      clearInterval(state.timerInterval);
+      handleTimeout();
+    } else {
+      updateTimerUI();
+    }
+  }, 100);
+}
+
+function updateTimerUI() {
+  iceSeconds.textContent = `${state.timeLeft.toFixed(1)}s`;
+  const pct = (state.timeLeft / state.timePerQuestion) * 100;
+  iceBar.style.width = `${pct}%`;
+}
+
+function handleAnswer(selectedIndex) {
+  if (state.answered) return;
+  state.answered = true;
+  clearInterval(state.timerInterval);
+
+  const current = state.questions[state.currentIndex];
+  const buttons = optionsContainer.querySelectorAll(".option-btn");
+
+  buttons.forEach(btn => {
+    btn.disabled = true;
+    const idx = parseInt(btn.dataset.index, 10);
+    if (idx === current.answer) {
+      btn.classList.add("correct");
+    } else if (idx === selectedIndex) {
+      btn.classList.add("wrong");
+    }
+  });
+
+  if (selectedIndex === current.answer) {
+    state.score++;
+    state.streak++;
+    const timeBonus = Math.round(state.timeLeft * 25);
+    const earned = Math.round((500 + timeBonus) * state.multiplier * (1 + (state.streak - 1) * 0.25));
+    state.eddies += earned;
+
+    loreTitle.textContent = `// ACESSO CONCEDIDO (+€$ ${earned.toLocaleString("pt-BR")})`;
+    loreTitle.style.color = "var(--cp-green)";
+    statusLine.textContent = "STATUS: NÓ DESCRIPTOGRAFADO COM SUCESSO.";
+  } else {
+    state.streak = 0;
+    loreBox.classList.add("error");
+    loreTitle.textContent = "// FALHA DE QUEBRA DE CÓDIGO — CONTRA-ATAQUE ICE";
+    loreTitle.style.color = "var(--cp-red)";
+    statusLine.textContent = "STATUS: ALERTA DE INTRUSÃO DETECTADO!";
+  }
+
+  loreText.textContent = current.lore;
+  loreBox.style.display = "block";
+  btnNext.classList.remove("hidden");
+  updateHUD();
+}
+
+function handleTimeout() {
+  if (state.answered) return;
+  state.answered = true;
+  state.streak = 0;
+
+  const current = state.questions[state.currentIndex];
+  const buttons = optionsContainer.querySelectorAll(".option-btn");
+  buttons.forEach(btn => {
+    btn.disabled = true;
+    if (parseInt(btn.dataset.index, 10) === current.answer) {
+      btn.classList.add("correct");
+    }
+  });
+
+  loreBox.classList.add("error");
+  loreTitle.textContent = "// TEMPO ESGOTADO — GELO NEGRO FRITOU SUA CONEXÃO";
+  loreTitle.style.color = "var(--cp-red)";
+  loreText.textContent = current.lore;
+  loreBox.style.display = "block";
+  statusLine.textContent = "STATUS: DESCARGA SINÁPTICA RECEBIDA!";
+  btnNext.classList.remove("hidden");
+  updateHUD();
+}
+
+// Daemon 1: Ping (50/50)
+btnPing.addEventListener("click", () => {
+  if (state.ram < 4 || state.answered) return;
+  state.ram -= 4;
+
+  const current = state.questions[state.currentIndex];
+  const buttons = Array.from(optionsContainer.querySelectorAll(".option-btn"));
+  const wrongButtons = buttons.filter(b => parseInt(b.dataset.index, 10) !== current.answer);
+  const toEliminate = shuffleArray(wrongButtons).slice(0, 2);
+
+  toEliminate.forEach(b => {
+    b.classList.add("eliminated");
+    b.disabled = true;
+  });
+
+  statusLine.textContent = "STATUS: DAEMON [PING] EXECUTADO — DOIS NÓS FALSOS ISOLADOS.";
+  updateHUD();
+});
+
+// Daemon 2: Curto-Circuito (Freeze Timer)
+btnFreeze.addEventListener("click", () => {
+  if (state.ram < 4 || state.iceFrozen || state.answered) return;
+  state.ram -= 4;
+  state.iceFrozen = true;
+
+  iceStatusText.textContent = "BLACK ICE CONGELADO [DAEMON ATIVO]";
+  iceStatusText.style.color = "var(--cp-cyan)";
+  statusLine.textContent = "STATUS: DAEMON [CURTO-CIRCUITO] EXECUTADO — RASTREAMENTO PAUSADO.";
+  updateHUD();
+});
+
+btnNext.addEventListener("click", () => {
+  state.currentIndex++;
+  if (state.currentIndex < state.questions.length) {
+    loadQuestion();
+  } else {
+    showResults();
+  }
+});
+
+function showResults() {
+  clearInterval(state.timerInterval);
+  screenQuiz.classList.add("hidden");
+  screenResult.classList.remove("hidden");
+
+  const total = state.questions.length;
+  const accuracy = Math.round((state.score / total) * 100);
+
+  document.getElementById("final-score").textContent = `${state.score} / ${total}`;
+  document.getElementById("final-eddies").textContent = `€$ ${state.eddies.toLocaleString("pt-BR")}`;
+  document.getElementById("final-accuracy").textContent = `${accuracy}%`;
+
+  const rankTitle = document.getElementById("final-rank");
+  const rankDesc = document.getElementById("final-rank-desc");
+
+  if (accuracy >= 90) {
+    rankTitle.textContent = "PATENTE: LENDA DO AFTERLIFE";
+    rankDesc.textContent = "Nem Alt Cunningham nem Spider Murphy fariam melhor. Seu nome já tem um drink exclusivo no Afterlife, choom!";
+  } else if (accuracy >= 65) {
+    rankTitle.textContent = "PATENTE: NETRUNNER DE ELITE";
+    rankDesc.textContent = "Você atravessou os firewalls da Arasaka e saiu com os bolsos cheios de edinheiros sem fritar o córtex.";
+  } else if (accuracy >= 40) {
+    rankTitle.textContent = "PATENTE: MERCENÁRIO DE WATSON";
+    rankDesc.textContent = "Trabalho honesto para um novato, mas você ainda precisa atualizar seu cyberdeck antes de encarar a Blackwall.";
+  } else {
+    rankTitle.textContent = "PATENTE: GONK QUEIMADO PELO ICE";
+    rankDesc.textContent = "O gelo negro da NetWatch torrou seus implantes. Chame a Trauma Team urgentemente!";
+  }
+
+  statusLine.textContent = "STATUS: SESSÃO ENCERRADA // AGUARDANDO REINICIALIZAÇÃO.";
+}
+
+btnStart.addEventListener("click", startQuiz);
+btnRestart.addEventListener("click", () => {
+  screenResult.classList.add("hidden");
+  screenStart.classList.remove("hidden");
+  state.ram = 8;
+  state.eddies = 0;
+  state.streak = 0;
+  state.currentIndex = 0;
+  state.score = 0;
+  updateHUD();
+  statusLine.textContent = "STATUS: SISTEMA REINICIADO // PRONTO PARA NOVA INFILTRAÇÃO.";
+});
+</script>
+</body>
+</html>
